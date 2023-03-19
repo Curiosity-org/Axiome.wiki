@@ -15,6 +15,10 @@ This is relatively straightforward as Discord don't allow a lot on this side.
 The only thing we can do is showing the username and avatar on the webhook that is used to send images.
 We should note that matrix allows per-room avatar and username, which needs to be bridge correctly.
 
+Matrix does not really have username length limit, so we will need to strip the username.
+
+In the same way as discriminators, we might need to show the full username if multiple people shares the same username in a room.
+
 #### Discord -> Matrix
 
 Bridging Discord users to matrix is a lot more flexible than the opposite.
@@ -35,12 +39,14 @@ Forwarding role color from Discord to Matrix should be possible - I saw it done 
 
 Forwarding every role or basic role info from Discord to Matrix is not really possible in a clean way.
 
-For power level, we could define emojis for each level, for example:
+For power level, we could define emojis for each level which will be append to the username in webhooks, for example:
 
 - nothing for default level;
 - 🗡 for moderators;
 - ⚔ for admins;
 - 👑 for owners.
+
+Power levels are also more complex, as different moderation actions can be set to different power levels, so a system like that is not really reliable.
 
 ## Forwarding messages
 
