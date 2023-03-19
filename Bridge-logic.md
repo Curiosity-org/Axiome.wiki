@@ -29,6 +29,19 @@ Usernames on matrix do no need to include the discriminator (for example `Wumpus
 In this case, we should use the discriminator (for example `Wumpus#4455`).
 There could be cases where the users shares the same discriminator, if they have different usernames but same discriminator and changed the username on the server. In this case, we should show the default name for both users, to prevent attempts to imitate an other user.
 
+### Roles and power levels
+
+Forwarding role color from Discord to Matrix should be possible - I saw it done in some places.
+
+Forwarding every role or basic role info from Discord to Matrix is not really possible in a clean way.
+
+For power level, we could define emojis for each level, for example:
+
+- nothing for default level;
+- 🗡 for moderators;
+- ⚔ for admins;
+- 👑 for owners.
+
 ## Forwarding messages
 
 This section defines how we should forward messages from a platform to the other.
