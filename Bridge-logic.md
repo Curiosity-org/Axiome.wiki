@@ -12,6 +12,9 @@ This section defines how user should be bridge between Discord and matrix.
 
 Due to Discord limitations, we can only show the username and avatar on the webhook that is used to send images.
 
+The avatar should be the avatar used by the user in the room, even if their global avatar is different.
+Avatars URL should be cached and only uploaded when a change is required.
+
 Matrix does not really have username length limit, so we will need to strip the username (the maximum allowed username size on Discord is 80 characters).
 
 To prevent conflict issues, we should follow Matrix specifications about [Calculating the display name for a user](https://spec.matrix.org/v1.6/client-server-api/#calculating-the-display-name-for-a-user).
@@ -25,6 +28,9 @@ The user id range that will be used is `_discord_{id}`.
 With this method, each discord user correspond to one matrix user with an easy conversion.
 
 In a given channel, username and avatars on matrix should be based on the display username and avatars on discord for the given bridged channel (which means server specific usernames and avatars for nitro users are supported).
+
+The avatar should always be the [display avatar](https://discordpy.readthedocs.io/en/stable/api.html#discord.Member.display_avatar).
+We should not need to implement a toggle for this features, Discord admins can disable the functionality on Discord.
 
 Usernames on matrix do no need to include the discriminator (for example `Wumpus`) (the four digit number which makes username uniques), except when multiple users with the same usernames talk in the same channel.
 In this case, we should use the discriminator (for example `Wumpus#4455`).
@@ -83,31 +89,6 @@ This is how you choose which power level to assign to a Discord user:
     - the power level corresponding to the highest permission the user has as shown in the table.
 - this feature can be disabled.
 
-## Forwarding messages
 
-This section defines how we should forward messages from a platform to the other.
-
-### Message author
-
-Go to the user puppeting section to learn more about how we manage users.
-
-### Message content
-
-A message can be relatively complex.
-
-#### Text content
-
-The main thing we want to copy is the text content of the message.
-
-The first thing to translate is formatting.
-We are lucky, Discord and Matrix shares the same styling syntax, which is markdown.
-This will make translations easier, however there is several issues:
-
-- the supported markdown syntax differes between Discord and Matrix clients:
-  - Discord does not supports titles except in forum posts;
-  - Matrix supports extra html tags like `img` for custom emojis, and handling this is needed.
-- matrix supports [really large messages](https://spec.matrix.org/v1.6/client-server-api/#size-limits) (like, really really larges), while Discord limits message size to 2000 chars for bot users (or bwehooks), so we need to handle big message;
-- system messages on Discord might need to be translated manually (for example when an user joins a private thread);
-- 
 
 
