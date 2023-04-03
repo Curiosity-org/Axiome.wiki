@@ -35,18 +35,40 @@ There could be cases where the users shares the same discriminator, if they have
 
 ### Roles and power levels
 
-Forwarding role color from Discord to Matrix should be possible - I saw it done in some places.
+Forwarding power levels from Matrix to Discord is not possible, because webhooks don't provide much freedom about user info.
+This data could be accessible using a "about" command, which could show various data about a message, including the author.
 
-Forwarding every role or basic role info from Discord to Matrix is not really possible in a clean way.
+It should be possible to show basic data about the role of a Discord user to Matrix by associating some permissions like manage messages, kick and ban users to moderator level and administrator role to administrator level.
+Finer control could be done by associating Discord permissions to Matrix permissions, in order:
 
-For power level, we could define emojis for each level which will be append to the username in webhooks, for example:
+| Discord Permission | Matrix Permission |
+| ------------------ | ----------------- |
+| Everyone | Remove messages sent by me |
+| Everyone / Add reactions | Send reactions |
+| Send messages | Send messages |
+| Create invitation | Invite users |
+| Manage messages | Remove messages sent by others |
+| Mention @everyone, @here and other roles | Notify everyone |
+| Manage messages | Send m.room.pinned_events events |
+| Kick members | Remove users |
+| Ban members | Ban users |
+| Manage channel | Change room avatar |
+| Manage channel | Change topic |
+| Manage channel | Modify widgets |
+| Manage channel | Change settings |
+| Manage channel | Change main address of the room |
+| Manage channel | Change history visibility |
+| Manage roles | Change permissions |
 
-- nothing for default level;
-- 🗡 for moderators;
-- ⚔ for admins;
-- 👑 for owners.
+Will not be supported:
 
-Power levels are also more complex, as different moderation actions can be set to different power levels, so a system like that is not really reliable.
+| Discord Permission | Matrix Permission |
+| ------------------ | ----------------- |
+| Not bridged | Change server ACLs |
+| Not bridged | Upgrade the room |
+| Calls are not supported in text channels on discord | Send org.matrix.msc3401.call events |
+| Calls are not supported in text channels on discord | Send org.matrix.msc3401.call.members events |
+| Calls are not supported in text channels on discord | Voice broadcasts |
 
 ## Forwarding messages
 
