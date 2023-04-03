@@ -10,18 +10,15 @@ This section defines how user should be bridge between Discord and matrix.
 
 #### Matrix -> Discord
 
-This is relatively straightforward as Discord don't allow a lot on this side.
+Due to Discord limitations, we can only show the username and avatar on the webhook that is used to send images.
 
-The only thing we can do is showing the username and avatar on the webhook that is used to send images.
-We should note that matrix allows per-room avatar and username, which needs to be bridge correctly.
+Matrix does not really have username length limit, so we will need to strip the username (the maximum allowed username size on Discord is 80 characters).
 
-Matrix does not really have username length limit, so we will need to strip the username.
+To prevent conflict issues, we should follow Matrix specifications about [Calculating the display name for a user](https://spec.matrix.org/v1.6/client-server-api/#calculating-the-display-name-for-a-user).
 
-In the same way as discriminators, we might need to show the full username if multiple people shares the same username in a room.
+Because their is a `BOT` icon next to the username of a message sent through a webhook, it is not needed to prevent name spoofing against Discord users.
 
 #### Discord -> Matrix
-
-Bridging Discord users to matrix is a lot more flexible than the opposite.
 
 Matrix Appservice can reserve user id range on the homeserver host.
 The user id range that will be used is `_discord_{id}`.
@@ -32,6 +29,8 @@ In a given channel, username and avatars on matrix should be based on the displa
 Usernames on matrix do no need to include the discriminator (for example `Wumpus`) (the four digit number which makes username uniques), except when multiple users with the same usernames talk in the same channel.
 In this case, we should use the discriminator (for example `Wumpus#4455`).
 There could be cases where the users shares the same discriminator, if they have different usernames but same discriminator and changed the username on the server. In this case, we should show the default name for both users, to prevent attempts to imitate an other user.
+
+Matrix clients should handle name conflicts on their side so their is no need to do this on our side from Discord to Matrix.
 
 ### Roles and power levels
 
@@ -69,6 +68,20 @@ Will not be supported:
 | Calls are not supported in text channels on discord | Send org.matrix.msc3401.call events |
 | Calls are not supported in text channels on discord | Send org.matrix.msc3401.call.members events |
 | Calls are not supported in text channels on discord | Voice broadcasts |
+
+This is how you choose which power level to assign to a Discord user:
+- if the administrator of the bridge chose simple bridging:
+  - based on the user roles, we assign:
+    - Owner power level if the user is the owner of the Discord server;
+    - Administrator power level if the user has the Administrator permission;
+    - Moderator power level if the user has the Manage Messages, Kick or Ban Members permissions;
+    - Default role else.
+  - bridge administrators should be able to edit the permissions and levels above.
+- if the administrator of the bridge chose advanced bridging:
+  - an administrator on the Matrix side should edit permissions level with different levels for each permissions specified above in the table;
+  - based on the Discord user roles, we assign:
+    - the power level corresponding to the highest permission the user has as shown in the table.
+- this feature can be disabled.
 
 ## Forwarding messages
 
